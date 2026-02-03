@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Login</title>
+</head>
+<body>
+<h2>System Login</h2>
+<input id="u" placeholder="username">
+<input id="p" placeholder="password" type="password">
+<button onclick="login()">Login</button>
+
+<script>
+function login(){
+    fetch('/login', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+            username:document.getElementById('u').value,
+            password:document.getElementById('p').value
+        })
+    }).then(r=>r.json()).then(d=>alert(JSON.stringify(d)))
+}
+</script>
+</body>
+</html>
